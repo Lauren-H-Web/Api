@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email API</title>
+</head>
+<body>
+
+
+    <h1>My Little Pony Characters</h1>
+
+    <ul id="bookList"></ul>
+
+    <script>
+
+
+        let url= "https://ponyapi.net/v1/";
+        let bookList= document.getElementById("bookList");
+
+
+        async function fetchBooks(){
+
+            const response=await fetch(url + "character/all");
+            console.log(response);
+
+            const data=await response.json();
+            console.log(data);
+
+            data.data.forEach((pony) => {
+
+                bookList.innerHTML += `<li><h2>${pony.name}</h2>
+                   <img src="${pony.image[0]}"> 
+                   </li>`;
+                
+            });
+
+        }
+
+        fetchBooks();
+
+    </script>
+    
+</body>
+</html>
